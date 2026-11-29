@@ -120,9 +120,10 @@ a { color: var(--green-dark); }
   background: var(--green);
 }
 .about-image img {
-  width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
   border-radius: var(--radius); background: var(--sage);
 }
+.about-image figcaption { font-size: .8rem; color: var(--muted); margin-top: .4rem; }
 figure { margin: 0; }
 
 /* Sekcje */
@@ -185,7 +186,7 @@ figure { margin: 0; }
 .steps p { color: var(--muted); margin: 0; }
 
 /* O nas */
-.about { display: grid; grid-template-columns: .9fr 1.1fr; gap: 3rem; align-items: center; }
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
 .checklist { list-style: none; margin: 0 0 1.6rem; }
 .checklist li { padding-left: 1.8rem; position: relative; margin-bottom: .6rem; }
 .checklist li::before { content: "✓"; position: absolute; left: .15rem; top: 0; line-height: inherit; color: var(--green); font-weight: 700; }
@@ -254,7 +255,6 @@ input[type="checkbox"], input[type="radio"] { width: 1.25rem; height: 1.25rem; a
   .hero-inner, .about { grid-template-columns: 1fr; gap: 2rem; }
   .hero-image { order: 2; }
   .hero-image img { aspect-ratio: 1 / 1; max-height: 420px; }
-  .about-image img { aspect-ratio: 4 / 3; }
   .about-image { order: 2; }
   .cards, .benefits, .steps { grid-template-columns: 1fr; }
   .section { padding: 3rem 0; }
