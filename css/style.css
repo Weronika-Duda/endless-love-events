@@ -1,13 +1,13 @@
 /* Endless Love Events – LP demonstracyjny */
 :root {
-  --green: #2e5641;
-  --green-dark: #1f3d2e;
-  --sage: #e6ece2;
-  --sage-mid: #c8d4c2;
+  --green: #4a6650;
+  --green-dark: #2f4436;
+  --sage: #e4eadc;
+  --sage-mid: #b9c8ac;
   --accent: #a2622c;
   --accent-light: #e9c9a0;
-  --bg: #f7f4ee;
-  --tint: #eef1ea;
+  --bg: #f6f4ee;
+  --tint: #edf1e8;
   --ink: #1d2721;
   --muted: #535e57;
   --line: #dad6cb;
@@ -93,23 +93,23 @@ a { color: var(--green-dark); }
 .main-nav a:hover { color: var(--green-dark); text-decoration: underline; }
 
 /* Hero */
-.hero { padding: 4rem 0 4.5rem; background: var(--green-dark); color: #f7f4ee; }
+.hero { padding: 4rem 0 4.5rem; background: var(--sage-mid); color: var(--ink); }
 .hero-inner { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3.5rem; align-items: center; }
-.hero .eyebrow { color: var(--accent-light); }
+.hero .eyebrow { color: #34493b; }
 .eyebrow { font-weight: 700; font-size: .95rem; letter-spacing: .04em; text-transform: uppercase; }
-.hero h1 { color: #fff; }
+.hero h1 { color: #1a2620; }
 .lead { font-size: 1.15rem; max-width: 36rem; }
-.hero .lead { color: #dfe6e0; }
+.hero .lead { color: #2b3a31; }
 .facts { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 1.2rem 0 1.6rem; }
 .facts li {
-  border: 1px solid rgba(247, 244, 238, .45); color: #f7f4ee; font-weight: 700;
+  border: 1px solid rgba(29, 39, 33, .35); background: rgba(246, 244, 238, .45); color: #1d2721; font-weight: 700;
   padding: .3rem .9rem; border-radius: 999px; font-size: .95rem;
 }
-.hero .btn { background: var(--accent-light); color: var(--green-dark); }
-.hero .btn:hover { background: #f3dcbd; }
-.hero :focus-visible { outline-color: var(--accent-light); }
+.hero .btn { background: var(--green-dark); color: #fff; }
+.hero .btn:hover { background: #22332a; }
+.hero :focus-visible { outline-color: #1a2620; }
 .microcopy { font-size: .9rem; color: var(--muted); margin-top: .8rem; max-width: 30rem; }
-.hero .microcopy { color: #c9d3cc; }
+.hero .microcopy { color: #33453a; }
 .hero-image img {
   width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
   border-radius: 999px 999px 18px 18px; /* kształt łuku */
