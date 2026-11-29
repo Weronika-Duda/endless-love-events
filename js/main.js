@@ -19,47 +19,67 @@
     });
   });
 
-  /* ---------- Karuzela planera ---------- */
+  /* ---------- Karuzela planera ----------
+   * Kropki odpowiadają pozycjom, do których da się przewinąć (na komputerze widać kilka stron naraz,
+   * więc pozycji jest mniej niż stron). Liczba kropek przelicza się przy zmianie szerokości okna.
+   */
   var track = document.getElementById('planer-track');
   if (track) {
     var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
     var prev = document.querySelector('.carousel-btn[data-dir="-1"]');
     var next = document.querySelector('.carousel-btn[data-dir="1"]');
     var dotsBox = document.querySelector('.carousel-dots');
-    var dots = slides.map(function (slide, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', 'Strona ' + (i + 1) + ' z ' + slides.length);
-      b.addEventListener('click', function () { goTo(i); });
-      dotsBox.appendChild(b);
-      return b;
-    });
+    var dots = [];
 
     function step() {
       return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
     }
-    function current() { return Math.round(track.scrollLeft / step()); }
-    function goTo(i) {
-      i = Math.max(0, Math.min(slides.length - 1, i));
-      track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: smooth() });
+    function maxScroll() { return Math.max(0, track.scrollWidth - track.clientWidth); }
+    function positions() { return Math.max(1, Math.ceil(maxScroll() / step() - 0.05) + 1); }
+    function atEnd() { return track.scrollLeft >= maxScroll() - 4; }
+    function current() {
+      if (atEnd()) return positions() - 1;
+      return Math.min(positions() - 1, Math.round(track.scrollLeft / step()));
     }
     function smooth() {
       return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     }
+    function goTo(i) {
+      var n = positions();
+      i = Math.max(0, Math.min(n - 1, i));
+      var left = i === n - 1 ? maxScroll() : i * step();
+      track.scrollTo({ left: left, behavior: smooth() });
+    }
+    function buildDots() {
+      var n = positions();
+      if (dots.length === n) return;
+      dotsBox.innerHTML = '';
+      dots = [];
+      for (var i = 0; i < n; i++) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Pozycja ' + (i + 1) + ' z ' + n);
+        b.addEventListener('click', (function (k) { return function () { goTo(k); }; })(i));
+        dotsBox.appendChild(b);
+        dots.push(b);
+      }
+      dotsBox.hidden = n < 2;
+    }
     function update() {
+      buildDots();
       var idx = current();
-      var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
       dots.forEach(function (d, i) {
         if (i === idx) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
       });
       prev.disabled = track.scrollLeft <= 4;
-      next.disabled = atEnd;
+      next.disabled = atEnd();
     }
     prev.addEventListener('click', function () { goTo(current() - 1); });
     next.addEventListener('click', function () { goTo(current() + 1); });
     var t;
     track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
     window.addEventListener('resize', update);
+    window.addEventListener('load', update);
     update();
   }
 
