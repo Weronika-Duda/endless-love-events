@@ -260,13 +260,43 @@
   window.addEventListener('resize', updateSticky);
   updateSticky();
 
-  /* ---------- Ustawienia zgód ----------
-   * Na spotkaniu 3 podepniecie tu CMP, np. Cookiebot.renew().
+  /* ---------- Ustawienia prywatności (Cookiebot) ----------
+   * Cookiebot ładuje się przez GTM (szablon Cookiebot CMP), nie bezpośrednio na stronie.
+   * Przycisk w stopce pozwala zmienić decyzję także po zamknięciu banera.
    */
-  var consentBtn = document.getElementById('consent-settings');
-  consentBtn.addEventListener('click', function () {
+  var privacyBtn = document.getElementById('privacy-settings');
+  privacyBtn.addEventListener('click', function () {
     if (window.Cookiebot && typeof window.Cookiebot.renew === 'function') {
       window.Cookiebot.renew();
     }
+  });
+
+  /* Cofnięcie zgody → jedno przeładowanie strony.
+   * Po zapisaniu nowej decyzji Cookiebot wywołuje zdarzenie CookiebotOnConsentReady.
+   * Porównujemy poprzedni i nowy stan kategorii. Przeładowujemy TYLKO wtedy, gdy kategoria,
+   * na którą wcześniej była zgoda, została cofnięta – żeby załadowane już biblioteki
+   * (GA4, później Meta i Clarity) nie działały dalej. Udzielenie nowej zgody nie przeładowuje strony.
+   * Brak pętli: po przeładowaniu punkt odniesienia ustawia się od nowa z zapisanej decyzji,
+   * więc kolejne CookiebotOnConsentReady nie widzi już cofnięcia.
+   */
+  var CATEGORIES = ['preferences', 'statistics', 'marketing'];
+  var lastConsent = null;
+  function readConsent() {
+    var c = (window.Cookiebot && window.Cookiebot.consent) || {};
+    var o = {};
+    CATEGORIES.forEach(function (k) { o[k] = !!c[k]; });
+    return o;
+  }
+  window.addEventListener('CookiebotOnConsentReady', function () {
+    var current = readConsent();
+    if (lastConsent) {
+      var revoked = CATEGORIES.some(function (k) { return lastConsent[k] && !current[k]; });
+      if (revoked) {
+        lastConsent = current;
+        window.location.reload();
+        return;
+      }
+    }
+    lastConsent = current;
   });
 })();
