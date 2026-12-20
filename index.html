@@ -6,8 +6,8 @@
   <title>Konsultacja na start planowania ślubu – Endless Love Events (demo)</title>
   <meta name="description" content="Konsultacja ślubna online lub w Krakowie dla par, które zaczynają przygotowania. W godzinę układamy Wasz plan – wychodzicie z gotowym planerem. Projekt edukacyjny.">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="img/favicon.svg?v=5" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="icon" href="assets/favicon.svg?v=10" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=10">
   <!-- GTM HEAD (spotkanie 3) -->
 </head>
 <body>
@@ -29,7 +29,7 @@
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </nav>
-      <a class="btn btn-small" href="#zgloszenie" data-cta-location="header">Zapisz się</a>
+      <a class="btn btn-small" id="cta-header" href="#zgloszenie" data-cta-location="header">Zapisz się</a>
     </div>
   </header>
 
@@ -47,11 +47,11 @@
             <li>100 zł</li>
             <li>online lub Kraków</li>
           </ul>
-          <a class="btn" href="#zgloszenie" data-cta-location="hero">Zapisz się na konsultację</a>
+          <a class="btn" id="cta-hero" href="#zgloszenie" data-cta-location="hero">Zapisz się na konsultację</a>
           <p class="microcopy">Zapis zajmie Wam minutę. Termin wybierzecie w e-mailu, a płacicie dopiero po jego wyborze.</p>
         </div>
         <figure class="hero-image">
-          <img src="img/hero.jpg" width="1000" height="1250"
+          <img src="assets/hero.jpg" width="1000" height="1250"
                alt="Zielony łuk ślubny z białymi kwiatami ustawiony w plenerze, w tle wzgórza">
         </figure>
       </div>
@@ -109,28 +109,33 @@
           </div>
           <ul class="carousel-track" id="planer-track" tabindex="0" aria-label="Strony przykładowego planera – przewijaj w poziomie">
             <li class="slide" aria-roledescription="slajd" aria-label="1 z 5">
-              <img src="img/planer_1.png" width="1200" height="1696" loading="lazy"
+              <img src="assets/planer_1.png" width="1200" height="1696" loading="lazy"
                    alt="Strona 1, Wasz ślub w skrócie: termin, liczba gości, forma, miejsce, styl i trzy priorytety pary.">
             </li>
             <li class="slide" aria-roledescription="slajd" aria-label="2 z 5">
-              <img src="img/planer_2.png" width="1200" height="1696" loading="lazy"
+              <img src="assets/planer_2.png" width="1200" height="1696" loading="lazy"
                    alt="Strona 2, Oś czasu: kolejność rezerwacji od sali i terminu w urzędzie po harmonogram dnia.">
             </li>
             <li class="slide" aria-roledescription="slajd" aria-label="3 z 5">
-              <img src="img/planer_3.png" width="1200" height="1696" loading="lazy"
+              <img src="assets/planer_3.png" width="1200" height="1696" loading="lazy"
                    alt="Strona 3, Budżet: tabela kategorii wydatków z kolumnami Planujemy i Wydaliśmy oraz rezerwą.">
             </li>
             <li class="slide" aria-roledescription="slajd" aria-label="4 z 5">
-              <img src="img/planer_4.png" width="1200" height="1696" loading="lazy"
+              <img src="assets/planer_4.png" width="1200" height="1696" loading="lazy"
                    alt="Strona 4, Wykonawcy do sprawdzenia: pytania do sali, fotografa, muzyki i każdego wykonawcy.">
             </li>
             <li class="slide" aria-roledescription="slajd" aria-label="5 z 5">
-              <img src="img/planer_5.png" width="1200" height="1696" loading="lazy"
+              <img src="assets/planer_5.png" width="1200" height="1696" loading="lazy"
                    alt="Strona 5, Kolejne kroki: pięć zadań na najbliższe dwa tygodnie z polami do odhaczenia.">
             </li>
           </ul>
           <div class="carousel-dots" aria-label="Wybierz stronę planera"></div>
           <p class="note">Przykładowy planer – dane fikcyjne.</p>
+        </div>
+
+        <div class="offer-cta">
+          <p>Taki planer, ułożony pod Wasz termin, dostaniecie po godzinnej konsultacji.</p>
+          <a class="btn" id="cta-oferta" href="#zgloszenie" data-cta-location="oferta">Zapisz się na konsultację</a>
         </div>
       </div>
     </section>
@@ -161,7 +166,7 @@
     <section class="section section-tinted" id="o-nas" aria-labelledby="onas-title">
       <div class="container about">
         <figure class="about-image">
-          <img src="img/o-nas.jpg?v=4" width="900" height="1125" loading="lazy"
+          <img src="assets/o-nas.jpg?v=4" width="900" height="1125" loading="lazy"
                alt="Długi stół weselny nakryty w ogrodzie: białe kwiaty w szklanych wazonach, gałązki zieleni, drewniane krzesła, w tle ściana zieleni">
           <figcaption>Zdjęcie poglądowe (stock)</figcaption>
         </figure>
@@ -174,7 +179,7 @@
             <li><strong>Kraków i okolice</strong> – planujemy z myślą o lokalnych salach i wykonawcach.</li>
             <li><strong>Bez zobowiązań</strong> – jedno spotkanie, bez obowiązku kupowania pełnej organizacji.</li>
           </ul>
-          <a class="btn" href="#zgloszenie" data-cta-location="o_nas">Zapisz się na konsultację</a>
+          <a class="btn" id="cta-o-nas" href="#zgloszenie" data-cta-location="o_nas">Zapisz się na konsultację</a>
         </div>
       </div>
     </section>
@@ -207,26 +212,21 @@
     <section class="section section-form" id="zgloszenie" aria-labelledby="form-title">
       <div class="container narrow">
         <h2 id="form-title">Zapiszcie się na konsultację</h2>
-        <p id="form-desc">Zostawcie nam kilka informacji o sobie – resztę ustalimy w e-mailu. Po zapisaniu dostaniecie link do wyboru terminu w najbliższych 1–2 tygodniach i krótki poradnik. Pola oznaczone <span aria-hidden="true">*</span><span class="sr-only">gwiazdką</span> są wymagane.</p>
+        <p id="form-desc">Wystarczą trzy informacje – resztę ustalimy w e-mailu. Po zapisaniu dostaniecie link do wyboru terminu w najbliższych 1–2 tygodniach i krótki poradnik. Pola oznaczone <span aria-hidden="true">*</span><span class="sr-only">gwiazdką</span> są wymagane.</p>
 
-        <form id="konsultacja" novalidate aria-describedby="form-desc">
+        <!-- Formularz demonstracyjny: nic nie jest wysyłane na serwer (brak action, obsługa w script.js). -->
+        <form id="lead-form" novalidate aria-describedby="form-desc">
           <div class="form-status" id="form-status" role="alert"></div>
 
           <div class="field">
-            <label for="f-name">Imię <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-name" name="name" type="text" autocomplete="given-name" required minlength="2" maxlength="60" aria-describedby="err-name">
-            <p class="error" id="err-name"></p>
-          </div>
-
-          <div class="field">
-            <label for="f-email">E-mail <span class="req" aria-hidden="true">*</span></label>
+            <label for="f-email">E-mail <span class="req" aria-hidden="true">*</span><span class="sr-only">(wymagane)</span></label>
             <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" aria-describedby="hint-email err-email">
-            <p class="hint" id="hint-email">Na ten adres wyślemy link do wyboru terminu.</p>
+            <p class="hint" id="hint-email">Na ten adres wyślemy link do wyboru terminu. W demonstracji użyjcie fikcyjnego adresu, np. ania@example.com.</p>
             <p class="error" id="err-email"></p>
           </div>
 
           <fieldset class="field" id="fs-date" aria-describedby="err-date">
-            <legend>Termin ślubu <span class="req" aria-hidden="true">*</span></legend>
+            <legend>Termin ślubu <span class="req" aria-hidden="true">*</span><span class="sr-only">(wymagane)</span></legend>
             <div class="row">
               <div>
                 <label for="f-month" class="sub-label">Miesiąc</label>
@@ -261,7 +261,7 @@
           </fieldset>
 
           <fieldset class="field" id="fs-type" aria-describedby="err-type">
-            <legend>Forma konsultacji <span class="req" aria-hidden="true">*</span></legend>
+            <legend>Forma konsultacji <span class="req" aria-hidden="true">*</span><span class="sr-only">(wymagane)</span></legend>
             <div class="radio">
               <input id="f-online" name="consultation_type" type="radio" value="online">
               <label for="f-online">Online</label>
@@ -273,21 +273,14 @@
             <p class="error" id="err-type"></p>
           </fieldset>
 
-          <div class="field">
-            <label for="f-msg">Wiadomość <span class="optional">(opcjonalnie)</span></label>
-            <textarea id="f-msg" name="message" rows="4" maxlength="1000" aria-describedby="hint-msg"></textarea>
-            <p class="hint" id="hint-msg">Np. o czym chcecie porozmawiać w pierwszej kolejności albo co spędza Wam sen z powiek.</p>
-          </div>
-
-          <button type="submit" class="btn btn-submit">Zapisz się na konsultację</button>
+          <button type="submit" class="btn btn-submit" id="lead-submit">Zapisz się na konsultację</button>
           <p class="microcopy">Termin konsultacji wybierzecie w e-mailu.</p>
-        </form>
 
-        <div class="success" id="form-success" tabindex="-1" role="status" hidden>
-          <h3>Dziękujemy – cieszymy się, że zaczynacie z nami!</h3>
-          <p>W prawdziwej usłudze w ciągu kilku minut dostalibyście e-mail z wyborem terminu konsultacji i krótkim poradnikiem.</p>
-          <p><strong>To strona demonstracyjna – nic nie zostało wysłane.</strong></p>
-        </div>
+          <div class="success" id="form-success" tabindex="-1" role="status" hidden>
+            <h3>Demonstracja zakończona — dane nie zostały wysłane</h3>
+            <p>W prawdziwej usłudze w ciągu kilku minut dostalibyście e-mail z wyborem terminu konsultacji i krótkim poradnikiem.</p>
+          </div>
+        </form>
       </div>
     </section>
   </main>
@@ -303,9 +296,9 @@
   </footer>
 
   <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
-    <a class="btn" href="#zgloszenie" data-cta-location="sticky_mobile" tabindex="-1">Zapisz się</a>
+    <a class="btn" id="cta-sticky" href="#zgloszenie" data-cta-location="sticky_mobile" tabindex="-1">Zapisz się</a>
   </div>
 
-  <script src="js/main.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

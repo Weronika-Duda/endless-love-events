@@ -275,3 +275,16 @@ input[type="checkbox"], input[type="radio"] { width: 1.25rem; height: 1.25rem; a
 @media (prefers-reduced-motion: reduce) {
   .sticky-cta { transition: none; }
 }
+
+/* CTA przy ofercie */
+.offer-cta {
+  margin-top: 2.5rem; display: flex; align-items: center; justify-content: space-between;
+  gap: 1.2rem 2rem; flex-wrap: wrap; background: #fff; border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 1.5rem 2rem;
+}
+.offer-cta p { margin: 0; font-weight: 600; max-width: 36rem; }
+.success { margin-top: 1.4rem; }
+@media (max-width: 767px) {
+  .offer-cta { padding: 1.3rem; }
+  .offer-cta .btn { width: 100%; text-align: center; }
+}

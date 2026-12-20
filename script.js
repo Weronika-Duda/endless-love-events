@@ -1,10 +1,11 @@
 /* Endless Love Events – LP demonstracyjny
- * Zdarzenia w dataLayer (pod GTM, spotkanie 3):
- *   cta_click     { cta_location }
- *   form_start    { form_id }                       – raz na stronę
- *   lead_success  { form_id, consultation_type, wedding_date_known } – raz, po poprawnej walidacji
- * Do dataLayer NIE trafiają: imię, e-mail, data ślubu, treść wiadomości.
- * Widoczność sekcji #oferta mierzy wyzwalacz widoczności elementu w GTM.
+ * Sygnały w lokalnej warstwie danych dataLayer (wejście dla GTM, spotkanie 3):
+ *   cta_click     { cta_location } – raz na rzeczywiste kliknięcie CTA
+ *   form_start    { form_id }      – pierwsza zmiana wartości pola w tym wyświetleniu strony
+ *   lead_success  { form_id }      – poprawny demonstracyjny sukces, najwyżej raz na wyświetlenie
+ * Do dataLayer NIE trafiają wartości pól (e-mail, termin, forma konsultacji).
+ * Sama tablica dataLayer niczego nie wysyła do Google ani Meta.
+ * Widoczność sekcji #oferta zmierzy wyzwalacz widoczności elementu w GTM.
  */
 (function () {
   'use strict';
@@ -14,7 +15,8 @@
 
   /* ---------- CTA ---------- */
   document.querySelectorAll('[data-cta-location]').forEach(function (el) {
-    el.addEventListener('click', function () {
+    el.addEventListener('click', function (e) {
+      if (!e.isTrusted) return; // tylko rzeczywiste kliknięcia (mysz, dotyk, Enter), nie wywołania z kodu
       push({ event: 'cta_click', cta_location: el.getAttribute('data-cta-location') });
     });
   });
@@ -83,12 +85,15 @@
     update();
   }
 
-  /* ---------- Formularz ---------- */
-  var form = document.getElementById('konsultacja');
+  /* ---------- Formularz demonstracyjny ----------
+   * Formularz nie ma atrybutu action i nic nie wysyła: brak żądania do serwera,
+   * a preventDefault() blokuje dopisanie wartości pól do adresu URL.
+   */
+  var FORM_ID = 'lead-form';
+  var form = document.getElementById(FORM_ID);
   if (!form) return;
 
   var f = {
-    name: document.getElementById('f-name'),
     email: document.getElementById('f-email'),
     month: document.getElementById('f-month'),
     year: document.getElementById('f-year'),
@@ -97,9 +102,9 @@
   };
   var statusBox = document.getElementById('form-status');
   var successBox = document.getElementById('form-success');
-  var submitBtn = form.querySelector('button[type="submit"]');
+  var submitBtn = document.getElementById('lead-submit');
   var submittedOnce = false;
-  var leadSent = false;
+  var leadSent = false;   // sukces najwyżej raz w tym wyświetleniu strony
   var formStarted = false;
 
   // Lata: bieżący + 3 kolejne
@@ -110,11 +115,11 @@
     f.year.appendChild(o);
   }
 
-  // form_start – pierwsza zmiana wartości dowolnego pola, raz na stronę
+  // SYGNAŁ form_start – pierwsza zmiana wartości dowolnego pola, raz na wyświetlenie strony
   function onFirstChange() {
     if (formStarted) return;
     formStarted = true;
-    push({ event: 'form_start', form_id: 'konsultacja' });
+    push({ event: 'form_start', form_id: FORM_ID });
   }
   form.addEventListener('input', onFirstChange);
   form.addEventListener('change', onFirstChange);
@@ -126,6 +131,7 @@
     if (submittedOnce || off) validateDate();
   });
 
+  /* ---------- WALIDACJA ---------- */
   function setError(fieldEls, errId, msg) {
     var err = document.getElementById(errId);
     err.textContent = msg || '';
@@ -133,14 +139,6 @@
       if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
     });
     return !msg;
-  }
-
-  function validateName() {
-    var v = f.name.value.trim();
-    var msg = '';
-    if (!v) msg = 'Wpiszcie imię.';
-    else if (v.length < 2) msg = 'Imię musi mieć co najmniej 2 znaki.';
-    return setError([f.name], 'err-name', msg);
   }
 
   function validateEmail() {
@@ -176,9 +174,7 @@
   // Walidacja przy opuszczeniu pola – tylko jeśli coś wpisano albo po pierwszej próbie wysłania.
   // Błąd znika już podczas pisania poprawnej wartości – inaczej zniknięcie komunikatu przy „blur”
   // przesuwa formularz w chwili kliknięcia kolejnego pola i kliknięcie trafia obok.
-  f.name.addEventListener('blur', function () { if (submittedOnce || f.name.value) validateName(); });
   f.email.addEventListener('blur', function () { if (submittedOnce || f.email.value) validateEmail(); });
-  f.name.addEventListener('input', function () { if (f.name.getAttribute('aria-invalid')) validateName(); });
   f.email.addEventListener('input', function () { if (f.email.getAttribute('aria-invalid')) validateEmail(); });
   [f.month, f.year].forEach(function (s) {
     s.addEventListener('change', function () { if (submittedOnce || (f.month.value && f.year.value)) validateDate(); });
@@ -187,13 +183,14 @@
     r.addEventListener('change', function () { if (submittedOnce) validateType(); });
   });
 
+  /* ---------- WYSŁANIE (symulacja) ---------- */
   form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (leadSent) return; // ochrona przed podwójnym wysłaniem
+    e.preventDefault();          // brak wysyłki i brak danych w adresie URL
+    if (leadSent) return;        // ochrona przed drugim sukcesem w tym wyświetleniu strony
     submittedOnce = true;
 
+    // 1) Walidacja wszystkich pól
     var checks = [
-      { ok: validateName(), el: f.name },
       { ok: validateEmail(), el: f.email },
       { ok: validateDate(), el: f.noDate.checked ? f.noDate : (f.month.value ? f.year : f.month) },
       { ok: validateType(), el: f.types[0] }
@@ -201,26 +198,25 @@
     var failed = checks.filter(function (c) { return !c.ok; });
 
     if (failed.length) {
+      // Błędne dane: komunikat i STOP – lead_success nie jest wysyłany
       statusBox.textContent = failed.length === 1
         ? 'Popraw 1 pole zaznaczone poniżej.'
         : 'Popraw ' + failed.length + ' pola zaznaczone poniżej.';
-      // Najpierw pokaż komunikat zbiorczy (nie może schować się pod nagłówkiem), potem fokus na pierwszym błędzie
       statusBox.scrollIntoView({ block: 'start', behavior: 'auto' });
       failed[0].el.focus({ preventScroll: true });
       return;
     }
 
-    // Sukces demonstracji
+    // 2) Potwierdzony (symulowany) sukces – dopiero TUTAJ wysyłamy sygnał.
+    // W prawdziwej usłudze ten blok wykonywałby się po potwierdzeniu z serwera.
     leadSent = true;
-    submitBtn.disabled = true;
+    submitBtn.disabled = true;   // przycisk zostaje zablokowany
     statusBox.textContent = '';
-    push({
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
       event: 'lead_success',
-      form_id: 'konsultacja',
-      consultation_type: selectedType(),
-      wedding_date_known: f.noDate.checked ? 'nie' : 'tak'
+      form_id: FORM_ID           // bez wartości pól
     });
-    form.hidden = true;
     successBox.hidden = false;
     successBox.focus();
     updateSticky();
