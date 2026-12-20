@@ -138,7 +138,17 @@
     fieldEls.forEach(function (el) {
       if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
     });
+    if (submittedOnce) updateSummary();
     return !msg;
+  }
+
+  // Ramka zbiorcza nad formularzem aktualizuje się przy każdej poprawce pola
+  // (poprawka po teście: wcześniej pokazywała „Popraw 3 pola” nawet po poprawieniu wszystkich).
+  function updateSummary() {
+    var n = ['err-email', 'err-date', 'err-type'].filter(function (id) {
+      return document.getElementById(id).textContent.trim() !== '';
+    }).length;
+    statusBox.textContent = n === 0 ? '' : (n === 1 ? 'Popraw 1 pole zaznaczone poniżej.' : 'Popraw ' + n + ' pola zaznaczone poniżej.');
   }
 
   function validateEmail() {
