@@ -290,13 +290,15 @@
     }
   });
 
-  /* Cofnięcie zgody → jedno przeładowanie strony.
+  /* Zmiana zapisanej decyzji → jedno przeładowanie strony.
    * Po zapisaniu nowej decyzji Cookiebot wywołuje zdarzenie CookiebotOnConsentReady.
-   * Porównujemy poprzedni i nowy stan kategorii. Przeładowujemy TYLKO wtedy, gdy kategoria,
-   * na którą wcześniej była zgoda, została cofnięta – żeby załadowane już biblioteki
-   * (GA4, później Meta i Clarity) nie działały dalej. Udzielenie nowej zgody nie przeładowuje strony.
+   * Porównujemy poprzedni i nowy stan kategorii i przeładowujemy, gdy którakolwiek się zmieniła:
+   * – cofnięcie: żeby załadowane już biblioteki (GA4, Meta, Clarity) nie działały dalej;
+   * – nowa zgoda: tagi GTM „raz na stronę”, zablokowane wcześniej przez brak zgody,
+   *   nie uruchamiają się już w tej samej odsłonie (sprawdzone w teście 28.12.2026).
+   * Jeśli w tej odsłonie nie było jeszcze żadnego stanu zgody, nie przeładowujemy.
    * Brak pętli: po przeładowaniu punkt odniesienia ustawia się od nowa z zapisanej decyzji,
-   * więc kolejne CookiebotOnConsentReady nie widzi już cofnięcia.
+   * więc kolejne CookiebotOnConsentReady nie widzi już zmiany.
    */
   var CATEGORIES = ['preferences', 'statistics', 'marketing'];
   var lastConsent = null;
@@ -309,8 +311,8 @@
   window.addEventListener('CookiebotOnConsentReady', function () {
     var current = readConsent();
     if (lastConsent) {
-      var revoked = CATEGORIES.some(function (k) { return lastConsent[k] && !current[k]; });
-      if (revoked) {
+      var changed = CATEGORIES.some(function (k) { return lastConsent[k] !== current[k]; });
+      if (changed) {
         lastConsent = current;
         window.location.reload();
         return;
