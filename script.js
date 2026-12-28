@@ -257,6 +257,25 @@
       formVisible = entries[0].isIntersecting; updateSticky();
     }, { threshold: 0 }).observe(formSection);
   }
+  /* FAQ: po rozwinięciu pytania przy dolnej krawędzi ekranu przewiń tak, żeby odpowiedzi
+   * nie zasłaniał przyklejony przycisk (obserwacja 3 z testu zastępczego). */
+  [].forEach.call(document.querySelectorAll('details'), function (d) {
+    d.addEventListener('toggle', function () {
+      /* Sprawdzamy po przeliczeniu układu: rozwinięta odpowiedź może odsunąć formularz
+       * poza ekran, a wtedy przyklejony przycisk wraca – liczymy więc jego wysokość zawsze,
+       * gdy jest w użyciu (telefon), a nie tylko wtedy, gdy jest akurat widoczny. */
+      if (!d.open || !document.body.classList.contains('has-sticky')) return;
+      requestAnimationFrame(function () {
+        var bottom = d.getBoundingClientRect().bottom;
+        var limit = window.innerHeight - sticky.offsetHeight - 16;
+        if (bottom > limit) {
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollBy({ top: bottom - limit, behavior: reduce ? 'auto' : 'smooth' });
+        }
+      });
+    });
+  });
+
   window.addEventListener('resize', updateSticky);
   updateSticky();
 
