@@ -220,7 +220,13 @@ select:disabled { background: #eceee9; color: #76807a; }
 [aria-invalid="true"] { border-color: var(--error) !important; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .check, .radio { display: flex; align-items: center; gap: .6rem; margin-top: .6rem; }
-.check label, .radio label { font-weight: 400; margin: 0; cursor: pointer; }
+/* Cały wiersz opcji jest klikalny (poprawka po obserwacji w Clarity 29.12.2026):
+   etykieta rozciąga się do końca wiersza i zachodzi na odstęp przy polu, min. 44 px wysokości. */
+.check label, .radio label {
+  flex: 1; display: flex; align-items: center; min-height: 44px;
+  margin: 0 0 0 -.6rem; padding-left: .6rem;
+  font-weight: 400; cursor: pointer;
+}
 input[type="checkbox"], input[type="radio"] { width: 1.25rem; height: 1.25rem; accent-color: var(--green); margin: 0; }
 .hint { font-size: .9rem; color: var(--muted); margin: .3rem 0 0; }
 .error { color: var(--error); font-size: .92rem; font-weight: 600; margin: .3rem 0 0; }
